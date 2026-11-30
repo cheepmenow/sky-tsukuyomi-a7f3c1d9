@@ -1,0 +1,17 @@
+{
+  "packageName": "com.tsukuyomi.provider",
+  "name": "Tsukuyomi",
+  "version": 1,
+  "baseUrl": "https://tsukuyomi.tv",
+  "description": "Browse and stream anime from tsukuyomi.tv with sub & dub sources.",
+  "authors": [
+    "OpenCode"
+  ],
+  "languages": [
+    "en",
+    "id"
+  ],
+  "categories": [
+    "Anime"
+  ]
+}

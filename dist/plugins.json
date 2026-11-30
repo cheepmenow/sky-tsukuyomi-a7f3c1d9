@@ -1,0 +1,20 @@
+[
+  {
+    "packageName": "com.tsukuyomi.provider",
+    "name": "Tsukuyomi",
+    "version": 1,
+    "baseUrl": "https://tsukuyomi.tv",
+    "description": "Browse and stream anime from tsukuyomi.tv with sub & dub sources.",
+    "authors": [
+      "OpenCode"
+    ],
+    "languages": [
+      "en",
+      "id"
+    ],
+    "categories": [
+      "Anime"
+    ],
+    "url": "https://raw.githubusercontent.com/cheepmenow/sky-tsukuyomi-a7f3c1d9/main/dist/com.tsukuyomi.provider.sky"
+  }
+]

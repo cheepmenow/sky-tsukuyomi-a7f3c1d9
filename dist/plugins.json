@@ -4,7 +4,7 @@
     "name": "Tsukuyomi",
     "version": 2,
     "baseUrl": "https://tsukuyomi.tv",
-    "description": "Browse and stream anime from tsukuyomi.tv with sub & dub sources.",
+    "description": "Browse and stream anime from tsukuyomi.tv with Sub & Dub sources.",
     "authors": [
       "OpenCode"
     ],

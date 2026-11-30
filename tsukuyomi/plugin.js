@@ -232,23 +232,38 @@
 
     async function getHome(cb) {
         try {
+            // Labels follow tsukuyomi.tv's own home page. "Trending" is kept as
+            // the app's featured carousel; the other labels are normal rows.
             var groups = [
-                ['Trending', '/api/library/media/trending?adult=false&limit=20'],
-                ['Latest Episode', '/api/library/media/recently-updated?adult=false&limit=20'],
-                ['Top Rated', '/api/library/media/top-rated?adult=false&limit=20'],
-                ['Popular', '/api/library/media/popular?adult=false&limit=20'],
-                ['Upcoming', '/api/library/media/top-upcoming?adult=false&limit=20']
+                ['Trending', 'trending'],
+                ['Trending Now', 'trending'],
+                ['Airing Now', 'recently-updated'],
+                ['Top Rated', 'top-rated'],
+                ['Popular', 'popular'],
+                ['Upcoming', 'top-upcoming']
             ];
 
-            var pages = await Promise.all(groups.map(function (g) {
-                return getJSON(abs(g[1]));
-            }));
+            // Fetch each endpoint once, then reuse it for both trending rows.
+            var urls = {}, keys = [], i;
+            for (i = 0; i < groups.length; i++) {
+                if (!urls[groups[i][1]]) {
+                    urls[groups[i][1]] = BASE + '/api/library/media/' + groups[i][1] +
+                        '?adult=false&limit=20';
+                    keys.push(groups[i][1]);
+                }
+            }
+            var results = await Promise.all(keys.map(function (k) { return getJSON(urls[k]); }));
+            var pages = {};
+            for (i = 0; i < results.length; i++) pages[keys[i]] = results[i];
 
-            var data = {}, seen = {};
-            for (var i = 0; i < groups.length; i++) {
-                var items = [], media = mediaFromPage(pages[i]);
+            var data = {};
+            for (i = 0; i < groups.length; i++) {
+                var items = [], seen = {};
+                var media = mediaFromPage(pages[groups[i][1]]);
                 for (var j = 0; j < media.length; j++) {
                     var it = itemFromMedia(media[j]);
+                    // Dedupe inside each row only: the same title may legitimately
+                    // appear in several categories.
                     if (it && !seen[it.url]) {
                         seen[it.url] = 1;
                         items.push(it);

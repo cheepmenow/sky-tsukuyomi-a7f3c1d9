@@ -1,0 +1,9 @@
+{
+  "name": "Tsukuyomi Collection",
+  "packageName": "com.tsukuyomi.repo",
+  "description": "Personal media source collection.",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/cheepmenow/sky-tsukuyomi-a7f3c1d9/main/dist/plugins.json"
+  ]
+}

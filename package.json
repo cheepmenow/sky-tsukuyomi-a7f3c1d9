@@ -1,0 +1,12 @@
+{
+  "name": "tsukuyomi",
+  "version": "1.0.0",
+  "description": "Personal media source collection.",
+  "private": true,
+  "scripts": {
+    "deploy": "skystream deploy -u https://raw.githubusercontent.com/cheepmenow/sky-tsukuyomi-a7f3c1d9/main/"
+  },
+  "devDependencies": {
+    "skystream-extractors": "latest"
+  }
+}
